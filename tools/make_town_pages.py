@@ -65,7 +65,7 @@ def page(t):
          "description": f"<p>Permanent Monday to Saturday parcel delivery route in {n} ({t['pc']} postcodes), starting from our Leeds depot.</p><p>Paid {r} per parcel, paid weekly. 200 parcels a day makes {day200}. Self-employed.</p><p>New drivers start on 100 to 120 parcels a day, rising to 200+ once you're settled in. Experienced parcel drivers can start on a high-volume route straight away.</p><p>You need a car or SWB van, hire &amp; reward insurance, a full UK driving licence with no more than 6 points and the right to work in the UK. Parcel experience preferred, not essential.</p><p>WhatsApp 07933 997943 to apply.</p>",
          "identifier": {"@type": "PropertyValue", "name": "Harlem Group", "value": f"HG-{t['slug'].upper()}"},
          "datePosted": "2026-11-23", "employmentType": "CONTRACTOR", "directApply": False,
-         "hiringOrganization": {"@type": "Organization", "@id": f"{SITE}#org", "name": "Harlem Group", "sameAs": SITE, "logo": f"{SITE}assets/img/logo-mark-512.png"},
+         "hiringOrganization": {"@type": "Organization", "@id": f"{SITE}#org", "name": "Harlem Group", "sameAs": [SITE, "https://www.facebook.com/61596924187472"], "logo": f"{SITE}assets/img/logo-mark-512.png"},
          "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": n, "addressRegion": t["region"], "addressCountry": "GB"}},
          "baseSalary": {"@type": "MonetaryAmount", "currency": "GBP", "value": {"@type": "QuantitativeValue", "minValue": t["p"], "maxValue": 2 * t["p"], "unitText": "DAY"}}},
         {"@type": "BreadcrumbList", "itemListElement": [
