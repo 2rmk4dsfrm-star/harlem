@@ -2,6 +2,7 @@
 # Cloudflare skips everything listed here when it publishes the site.
 .git
 .github
+.gitignore
 .nojekyll
 .assetsignore
 .wrangler

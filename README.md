@@ -30,7 +30,7 @@ It is hosted on **Cloudflare Workers**. Cloudflare watches the `main` branch and
 
 If you add a new folder that isn't part of the website, add it to `.assetsignore`.
 
-If the domain ever changes, find and replace `https://harlemgroup.co.uk/` in `index.html` and `robots.txt`, change `SITE` in `tools/make_town_pages.py` and run `python3 tools/make_town_pages.py` (each spot is marked `SITE URL`). Then update the sitemap in Google Search Console.
+If the domain ever changes, find and replace `https://harlemgroup.co.uk/` in `index.html` and `robots.txt`, change `SITE` in `tools/shared.py` and run `python3 tools/make_town_pages.py` (each spot is marked `SITE URL`). Then update the sitemap in Google Search Console.
 
 ## Common edits
 
@@ -79,11 +79,21 @@ Keep one photo per slot, with no text on top and no slideshows.
 
 Typeface: **Inter** (Google Fonts). The logo wordmark uses Montserrat SemiBold, already converted to outlines in the SVG files.
 
-## Town pages
+## Town pages and blog
 
-There is one page per route town (`/leeds/`, `/york/` and so on), built by `tools/make_town_pages.py`. Don't edit the town `index.html` files by hand. Change the `TOWNS` list in the script, then run `python3 tools/make_town_pages.py` from the repo root. That rebuilds all 7 pages and `sitemap.xml`.
+There is one page per route town (`/leeds/`, `/york/` and so on) and a blog at `/blog/`. They are built by scripts, so don't edit those `index.html` files by hand. Run this from the repo root to rebuild all of them and `sitemap.xml`:
 
-Each town has facts to fill in: `postcodes`, `routes_open`, `start`, `quote` and `quote_by`. While a fact is empty, the page shows a dashed `[placeholder]` box in its place.
+```bash
+python3 tools/make_town_pages.py
+```
+
+| To change | Edit |
+| --- | --- |
+| A town's local detail, pay, start time or questions | The `TOWNS` list in `tools/make_town_pages.py` (update `TOWNS_UPDATED` too) |
+| Wording that's the same on every town page | `page()` and `faqs_for()` in the same file |
+| Who Harlem delivers for | `CLIENT` in `tools/shared.py`, then search for "Yodel" in `tools/make_town_pages.py` and `index.html` |
+| A town photo | Save it in `assets/img/photos/` and set `photo` and `photo_alt` for that town. With no photo set, nothing shows |
+| A blog post | Add a file to `tools/posts/`. The steps are at the top of `tools/make_blog.py` |
 
 ## Showing in Google
 
